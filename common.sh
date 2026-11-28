@@ -1,8 +1,8 @@
-#!/bin/bash
+# shellcheck shell=bash
 set -eo pipefail
 
 # Get absolute path to repo root
-REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || (cd "$(dirname "${BASH_SOURCE[0]}")" && pwd))
+REPO_ROOT=$(git rev-parse --show-toplevel 2> /dev/null || (cd "$(dirname "${BASH_SOURCE[0]}")" && pwd) )
 export REPO_ROOT
 
 # Check platform:
@@ -49,6 +49,7 @@ print_error_and_exit() {
 }
 
 # Print usage and exit the program. An optional error message can be given as well.
+# shellcheck disable=SC2120 # The message and exit code arguments are optional.
 print_usage_and_exit() {
     if [ $# -eq 1 ]; then
         print_red "ERROR: $1"
@@ -67,8 +68,8 @@ get_rust_executable_names() {
     local executables
     executables=$(awk -F'=' '/\[\[bin\]\]/,/name/ {if($1 ~ /name/) print $2}' Cargo.toml | tr -d ' "')
     # If no names found under [[bin]], get the package name
-    if [ ${#executables[@]} -eq 0 ]; then
-        executables=($(awk -F'=' '/\[package\]/,/name/ {if($1 ~ /name/) print $2}' Cargo.toml | tr -d ' "'))
+    if [ -z "$executables" ]; then
+        executables=$(awk -F'=' '/\[package\]/,/name/ {if($1 ~ /name/) print $2}' Cargo.toml | tr -d ' "')
     fi
     echo "$executables"
 }

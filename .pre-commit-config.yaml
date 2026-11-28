@@ -12,14 +12,22 @@ repos:
         priority: 1
       - id: check-case-conflict
         priority: 1
+      - id: check-executables-have-shebangs
+        priority: 1
       - id: check-json
         priority: 1
       - id: check-merge-conflict
+        priority: 1
+      - id: check-shebang-scripts-are-executable
+        priority: 1
+      - id: check-symlinks
         priority: 1
       - id: check-toml
         priority: 1
       - id: check-yaml
         args: [--allow-multiple-documents]
+        priority: 1
+      - id: destroyed-symlinks
         priority: 1
       - id: end-of-file-fixer
         priority: 1
@@ -30,6 +38,20 @@ repos:
 
   - repo: local
     hooks:
+      - id: shfmt
+        name: shfmt
+        entry: shfmt -w
+        language: system
+        types: [shell]
+        priority: 1
+
+      - id: shellcheck
+        name: ShellCheck
+        entry: shellcheck -x
+        language: system
+        types: [shell]
+        priority: 2
+
       - id: rust-fmt
         name: cargo fmt format
         description: Run cargo fmt on files included in the commit.

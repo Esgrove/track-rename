@@ -53,6 +53,10 @@ cargo fmt
 cargo test
 ```
 
+Hooks in `.pre-commit-config.yaml` run with `prek` (`prek run --all-files`).
+They run the generic file checks, `cargo fmt`, `cargo clippy`,
+and `shfmt` and `shellcheck -x` for shell scripts.
+
 ### Other commands
 
 ```shell

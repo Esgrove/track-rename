@@ -97,7 +97,7 @@ for binary in "${COMPLETION_BINARIES[@]}"; do
     fi
 
     for shell in "${SHELLS[@]}"; do
-        if "$binary" completion "$shell" "${COMPLETION_ARGS[@]}" 2>/dev/null; then
+        if "$binary" completion "$shell" "${COMPLETION_ARGS[@]}" 2> /dev/null; then
             INSTALLED_COUNT=$((INSTALLED_COUNT + 1))
         else
             print_red "Failed to install $shell completion for $binary"
@@ -123,6 +123,8 @@ print_green "Successfully installed $INSTALLED_COUNT completion(s)"
 # Print shell-specific sourcing instructions unless in silent mode
 if [ "$SILENT" = false ]; then
     for shell in "${SHELLS[@]}"; do
+        # The printed setup snippets contain literal variables for the user's shell profile.
+        # shellcheck disable=SC2016
         case "$shell" in
             bash)
                 echo ""
