@@ -29,14 +29,14 @@ metaflac = "0.2.8"
 rand = "0.10.4"
 rayon = "1.12.0"
 regex = "1.13.2"
-rusqlite = { version = "0.43.0", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 serde = { version = "1.0.229", features = ["derive"] }
 tempfile = "3.27.0"
 titlecase = "3.6.0"
 toml = "1.2.3"
 trash = "5.4.0"
 unicode-normalization = "0.1.26"
-walkdir = "2.5.1"
+walkdir = "3.1.0"
 
 [dev-dependencies]
 criterion = "0.8.2"
